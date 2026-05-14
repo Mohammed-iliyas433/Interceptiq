@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-body: "DM Sans", sans-serif;
+  
+  --color-bg-0: #060810;
+  --color-bg-1: #0C0F1A;
+  --color-bg-2: #111523;
+  --color-bg-3: #171B2E;
+  --color-bg-card: #0F1220;
+  
+  --color-amber: #F0A500;
+  --color-amber-dim: #A06A00;
+  --color-amber-glow: rgba(240, 165, 0, 0.12);
+  --color-amber-text: #FFD166;
+
+  --color-safe: #2DD4A0;
+  --color-safe-bg: rgba(45, 212, 160, 0.1);
+  --color-safe-border: rgba(45, 212, 160, 0.25);
+
+  --color-threat: #F05252;
+  --color-threat-bg: rgba(240, 82, 82, 0.1);
+  --color-threat-text: #F87171;
+  --color-threat-border: rgba(240, 82, 82, 0.25);
+
+  --color-text-0: #F4F4F5;
+  --color-text-1: #A1A1AA;
+  --color-text-2: #52525B;
+  --color-text-3: #3F3F46;
+  
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-em: rgba(255, 255, 255, 0.13);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+:root {
+  --bg-0: #060810;
+  --text-0: #F4F4F5;
+}
+
+body {
+  background-color: var(--color-bg-0);
+  color: var(--color-text-0);
+  font-family: var(--font-body);
+}
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 40%, transparent 100%);
+}
+
+.pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+}
+
+.pill-safe { background: var(--color-safe-bg); color: var(--color-safe); border: 1px solid var(--color-safe-border); }
+.pill-threat { background: var(--color-threat-bg); color: var(--color-threat-text); border: 1px solid var(--color-threat-border); }
+.pill-amber { background: var(--color-amber-glow); color: var(--color-amber-text); border: 1px solid rgba(240, 165, 0, 0.25); }
+.pill-neutral { background: rgba(255, 255, 255, 0.05); color: var(--color-text-1); border: 1px solid var(--color-border-em); }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-amber); animation: pulse 2s infinite; }
+
+.risk-cell {
+  background: var(--color-bg-1);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.risk-key {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--color-text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+}
